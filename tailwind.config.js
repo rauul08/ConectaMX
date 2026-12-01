@@ -1,0 +1,37 @@
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  darkMode: 'class',
+  content: ['./src/**/*.{js,jsx,ts,tsx}'],
+  presets: [require('nativewind/preset')],
+  theme: {
+    extend: {
+      colors: {
+        background: '#F5F5F0',
+        foreground: '#1B3B2E',
+        card: '#FFFFFF',
+        'card-foreground': '#1B3B2E',
+        muted: '#EBEBE2',
+        'muted-foreground': '#5F6B62',
+        primary: '#1B3B2E',
+        'primary-foreground': '#FFFFFF',
+        accent: '#EEF3E2',
+        'accent-foreground': '#1B3B2E',
+        border: '#DDDDD2',
+        input: '#DDDDD2',
+        ring: '#1B3B2E',
+        'brand-forest': '#1B3B2E',
+        'brand-green': '#8CB84A',
+        'brand-orange': '#E0722F',
+        'brand-cream': '#F5F5F0',
+        'brand-lime': '#8CB84A',
+        'brand-deep': '#1B3B2E',
+        star: '#E0722F',
+        secondary: '#EBEBE2',
+        'secondary-foreground': '#1B3B2E',
+        destructive: '#EF4444',
+        'destructive-foreground': '#FFFFFF',
+      },
+    },
+  },
+  plugins: [],
+};
