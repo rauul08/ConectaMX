@@ -6,7 +6,10 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": ["conectamx", "handyhubmobile"],
+    "scheme": [
+      "conectamx",
+      "handyhubmobile"
+    ],
     "primaryColor": "#0F5C4C",
     "backgroundColor": "#F8FAFC",
     "userInterfaceStyle": "automatic",
@@ -14,6 +17,7 @@
       "icon": "./assets/images/icon.png"
     },
     "android": {
+      "package": "com.conectamx.app",
       "adaptiveIcon": {
         "backgroundColor": "#0F5C4C",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -43,6 +47,13 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": false
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "fc2e3dff-cf41-487a-a8de-46c09fd0fca8"
+      }
+    },
+    "owner": "nvdev"
   }
 }

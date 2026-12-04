@@ -53,6 +53,35 @@ ConectaMX reúne información pública de empleo, apoyos, educación y negocios 
 
    Escanea el código QR con Expo Go o presiona `w` para abrir la versión web. Para revisar tipos y estilo, ejecuta `npx tsc --noEmit` y `npm run lint`.
 
+## Build Android APK con EAS
+
+1. Inicia sesión con la cuenta de Expo que será propietaria del proyecto y vincula el proyecto:
+
+   ```bash
+   eas login
+   eas init
+   eas project:info
+   ```
+
+   Confirma la cuenta y el proyecto correctos cuando `eas init` lo solicite. El package Android es `com.conectamx.app`; si ya existe una app publicada, debe coincidir con su package actual.
+
+2. Crea o actualiza las variables del entorno `preview` en EAS. Ejecuta cada comando en una terminal interactiva y escribe el valor cuando lo solicite; no agregues `--value` con la clave en el historial del shell:
+
+   ```bash
+   eas env:set --environment preview --name EXPO_PUBLIC_SUPABASE_URL --visibility sensitive
+   eas env:set --environment preview --name EXPO_PUBLIC_SUPABASE_ANON_KEY --visibility sensitive
+   ```
+
+   Usa la URL del proyecto Supabase y su clave **anon/publishable**, nunca una `service_role`. Las variables `EXPO_PUBLIC_*` se incorporan al bundle del cliente y no son secretos aunque EAS las enmascare.
+
+3. Genera el APK instalable:
+
+   ```bash
+   eas build --platform android --profile preview
+   ```
+
+   EAS puede pedir credenciales de firma Android la primera vez; acepta la generación/gestión de credenciales de Android si no tienes un keystore existente que debas conservar. Al terminar, descarga el `.apk` desde el enlace del build que muestra la CLI o desde el proyecto en Expo.
+
 ## Qué puedes hacer
 
 ### Perfiles
