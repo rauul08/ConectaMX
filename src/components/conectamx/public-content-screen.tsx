@@ -139,12 +139,12 @@ export function PublicContentScreen<T>({
           ) : null}
 
           <View className="mt-4 min-h-12 flex-row items-center gap-2 rounded-xl border border-border bg-card px-4">
-            <Search size={18} color="#5F6B62" />
+            <Search size={18} color="#475569" />
             <TextInput
               value={search}
               onChangeText={setSearch}
               placeholder={searchPlaceholder}
-              placeholderTextColor="#5F6B62"
+              placeholderTextColor="#475569"
               accessibilityLabel={searchPlaceholder}
               returnKeyType="search"
               className="min-h-12 flex-1 text-sm text-foreground"
@@ -157,7 +157,7 @@ export function PublicContentScreen<T>({
             <View className="items-center gap-3 py-12">
               <ActivityIndicator
                 accessibilityLabel={`Cargando ${title.toLowerCase()}`}
-                color="#1B3B2E"
+                color="#0F5C4C"
                 size="large"
               />
               <Text className="text-sm text-muted-foreground">Cargando información…</Text>
@@ -207,7 +207,7 @@ export function PublicContentScreen<T>({
                   onPress={loadMore}
                   className="min-h-12 items-center justify-center rounded-xl border border-primary px-4">
                   {loadingMore ? (
-                    <ActivityIndicator accessibilityLabel="Cargando más resultados" color="#1B3B2E" />
+                    <ActivityIndicator accessibilityLabel="Cargando más resultados" color="#0F5C4C" />
                   ) : (
                     <Text className="font-semibold text-primary">Ver más resultados</Text>
                   )}

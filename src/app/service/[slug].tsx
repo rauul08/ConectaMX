@@ -3,10 +3,10 @@ import { CheckCircle2 } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-native';
 
-import { categoryIcons } from '@/components/handyhub/category-icons';
-import { ScreenHeader } from '@/components/handyhub/screen-header';
-import { Stars } from '@/components/handyhub/stars';
-import { categories } from '@/lib/handyhub-data';
+import { categoryIcons } from '@/components/shared/category-icons';
+import { ScreenHeader } from '@/components/shared/screen-header';
+import { Stars } from '@/components/shared/stars';
+import { categories } from '@/lib/service-demo-data';
 import type { Profile } from '@/lib/supabase';
 import { supabase } from '@/lib/supabase';
 
@@ -61,7 +61,7 @@ export default function ServiceDetail() {
         <View className="mt-5 space-y-2">
           {perks.map((p) => (
             <View key={p} className="flex-row items-center gap-2">
-              <CheckCircle2 size={16} color="#1B3B2E" />
+              <CheckCircle2 size={16} color="#0F5C4C" />
               <Text className="text-sm">{p}</Text>
             </View>
           ))}
@@ -71,7 +71,7 @@ export default function ServiceDetail() {
         </Text>
         <View className="mt-3 space-y-3">
           {loading ? (
-            <ActivityIndicator className="mt-4" color="#1B3B2E" />
+            <ActivityIndicator className="mt-4" color="#0F5C4C" />
           ) : (
             workers.map((w) => (
               <Link key={w.id} href={`/worker/${w.id}`} asChild>
@@ -88,7 +88,7 @@ export default function ServiceDetail() {
                       </View>
                     ) : (
                       <Text className="mt-0.5 text-xs text-muted-foreground">
-                        {w.location || 'New on HandyHub'}
+                        {w.location || 'Nuevo en ConectaMX'}
                       </Text>
                     )}
                   </View>

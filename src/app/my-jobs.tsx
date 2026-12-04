@@ -2,7 +2,7 @@ import { useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-native';
 
-import { ScreenHeader } from '@/components/handyhub/screen-header';
+import { ScreenHeader } from '@/components/shared/screen-header';
 import { showAlert } from '@/lib/alert';
 import type { UserRole } from '@/lib/store';
 import { getSession } from '@/lib/store';
@@ -86,7 +86,7 @@ export default function MyJobsScreen() {
       <ScreenHeader title="Mis solicitudes" back="/home" />
       {!loaded ? (
         <View className="flex-1 items-center justify-center">
-          <ActivityIndicator accessibilityLabel="Cargando solicitudes" color="#1B3B2E" />
+          <ActivityIndicator accessibilityLabel="Cargando solicitudes" color="#0F5C4C" />
         </View>
       ) : (
         <ScrollView className="flex-1 px-5 py-5" contentContainerStyle={{ paddingBottom: 24 }}>

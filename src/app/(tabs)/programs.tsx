@@ -31,7 +31,7 @@ export default function ProgramsScreen() {
       onPress={() => router.push(getContentHref('programs', program.id))}
       className="min-h-24 rounded-2xl border border-border bg-card p-4">
       <View className="flex-row items-start gap-3">
-        <Landmark size={20} color="#1B3B2E" />
+        <Landmark size={20} color="#0F5C4C" />
         <View className="flex-1">
           <Text className="text-base font-semibold text-foreground">{program.name}</Text>
           <Text className="mt-1 text-sm text-muted-foreground">{program.agency}</Text>

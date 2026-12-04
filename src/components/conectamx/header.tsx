@@ -4,6 +4,8 @@ import { Search, UserRound } from 'lucide-react-native';
 import { Pressable, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { ConectaBrandMark } from '@/components/conectamx/brand-mark';
+
 export function ConectaHeader() {
   const insets = useSafeAreaInsets();
 
@@ -15,7 +17,8 @@ export function ConectaHeader() {
         <Pressable
           accessibilityRole="link"
           accessibilityLabel="Ir al inicio de ConectaMX"
-          className="min-h-11 justify-center">
+          className="min-h-11 flex-row items-center gap-2">
+          <ConectaBrandMark size={17} />
           <Text className="text-xl font-bold text-primary">ConectaMX</Text>
         </Pressable>
       </Link>
@@ -25,7 +28,7 @@ export function ConectaHeader() {
             accessibilityRole="link"
             accessibilityLabel="Buscar vacantes, apoyos, cursos y negocios"
             className="h-11 w-11 items-center justify-center rounded-full bg-card">
-            <Search size={20} color="#1B3B2E" />
+            <Search size={20} color="#0F5C4C" />
           </Pressable>
         </Link>
         <Link href="/profile" asChild>
@@ -33,7 +36,7 @@ export function ConectaHeader() {
             accessibilityRole="link"
             accessibilityLabel="Abrir cuenta"
             className="h-11 w-11 items-center justify-center rounded-full bg-card">
-            <UserRound size={20} color="#1B3B2E" />
+            <UserRound size={20} color="#0F5C4C" />
           </Pressable>
         </Link>
       </View>

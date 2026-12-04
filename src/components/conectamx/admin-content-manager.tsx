@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, Text, TextInput, View } from 'react-native';
 
-import { getContentStatusLabel } from '@/lib/public-content';
 import type { ContentStatus, JobRow, ProgramRow, ResourceRow } from '@/lib/supabase';
 import { supabase } from '@/lib/supabase';
+import { ContentStatusBadge } from '@/components/conectamx/status-badge';
 
 type ManagedType = 'jobs' | 'programs' | 'resources';
 type ManagedRow = JobRow | ProgramRow | ResourceRow;
@@ -290,7 +290,7 @@ export function AdminContentManager() {
       onChangeText={(value) => updateDraft(key, value)}
       accessibilityLabel={label}
       placeholder={placeholder}
-      placeholderTextColor="#5F6B62"
+      placeholderTextColor="#475569"
       multiline={options.multiline}
       keyboardType={options.keyboardType}
       maxLength={options.maxLength ?? 500}
@@ -411,7 +411,7 @@ export function AdminContentManager() {
       ) : null}
 
       {loading ? (
-        <ActivityIndicator accessibilityLabel="Cargando publicaciones para administrar" color="#1B3B2E" />
+        <ActivityIndicator accessibilityLabel="Cargando publicaciones para administrar" color="#0F5C4C" />
       ) : items.length === 0 ? (
         <Text className="rounded-xl bg-card p-4 text-sm text-muted-foreground">
           No hay publicaciones en esta sección.
@@ -422,9 +422,9 @@ export function AdminContentManager() {
             <View key={item.id} className="rounded-2xl border border-border bg-card p-4">
               <Text className="font-semibold text-foreground">{item.title}</Text>
               <Text className="mt-1 text-sm text-muted-foreground">{item.subtitle}</Text>
-              <Text className="mt-2 text-xs text-primary">
-                Estado: {getContentStatusLabel(item.status)}
-              </Text>
+              <View className="mt-2">
+                <ContentStatusBadge status={item.status} />
+              </View>
               <Pressable
                 accessibilityRole="button"
                 accessibilityLabel={`Editar ${item.title}`}

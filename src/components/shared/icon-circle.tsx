@@ -18,7 +18,7 @@ export function IconCircle({
     <View
       className={cn('items-center justify-center rounded-full bg-brand-forest', className)}
       style={{ width: circle, height: circle }}>
-      <Icon size={size} color="#8CB84A" />
+      <Icon size={size} color="#B45309" />
     </View>
   );
 }

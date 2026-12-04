@@ -1,5 +1,3 @@
--- Add auditable privacy consent and a safe report result for authenticated users.
-
 begin;
 
 alter table public.profiles

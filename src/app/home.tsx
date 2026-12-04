@@ -152,13 +152,13 @@ export default function HomeScreen() {
             Consulta empleo, apoyos, educación y negocios locales. No necesitas una cuenta.
           </Text>
           <View className="mt-5 min-h-14 flex-row items-center gap-2 rounded-2xl border border-border bg-card px-4">
-            <Search size={19} color="#5F6B62" />
+            <Search size={19} color="#475569" />
             <TextInput
               value={search}
               onChangeText={setSearch}
               onSubmitEditing={submitSearch}
               placeholder="¿Qué estás buscando?"
-              placeholderTextColor="#5F6B62"
+              placeholderTextColor="#475569"
               accessibilityLabel="Buscar empleo, apoyos, cursos o negocios"
               returnKeyType="search"
               className="min-h-14 flex-1 text-sm text-foreground"
@@ -182,7 +182,7 @@ export default function HomeScreen() {
                   accessibilityRole="link"
                   accessibilityLabel={`Consultar ${label}`}
                   className="min-h-24 w-[47%] flex-1 items-center justify-center gap-2 rounded-2xl border border-border bg-card p-4">
-                  <Icon size={25} color="#1B3B2E" />
+                  <Icon size={25} color="#0F5C4C" />
                   <Text className="text-sm font-semibold text-foreground">{label}</Text>
                 </Pressable>
               </Link>
@@ -198,12 +198,12 @@ export default function HomeScreen() {
                 Contenido publicado y vigente.
               </Text>
             </View>
-            <MapPin size={19} color="#5F6B62" />
+            <MapPin size={19} color="#475569" />
           </View>
 
           {loading ? (
             <View className="items-center gap-3 py-10">
-              <ActivityIndicator accessibilityLabel="Cargando publicaciones recientes" color="#1B3B2E" />
+              <ActivityIndicator accessibilityLabel="Cargando publicaciones recientes" color="#0F5C4C" />
               <Text className="text-sm text-muted-foreground">Cargando publicaciones…</Text>
             </View>
           ) : errorMessage ? (

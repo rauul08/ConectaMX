@@ -33,7 +33,7 @@ export default function JobsScreen() {
       <Text className="text-base font-semibold text-foreground">{job.title}</Text>
       <Text className="mt-1 text-sm text-muted-foreground">{job.company}</Text>
       <View className="mt-3 flex-row items-center gap-1">
-        <MapPin size={15} color="#5F6B62" />
+        <MapPin size={15} color="#475569" />
         <Text className="text-xs text-muted-foreground">{job.municipality}</Text>
       </View>
       <Text className="mt-3 text-xs leading-5 text-muted-foreground">

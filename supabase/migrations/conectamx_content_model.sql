@@ -1,6 +1,3 @@
--- Add ConectaMX marketplace content without removing the existing service tables.
--- Admin roles must be assigned through trusted SQL, never by a client-side form.
-
 begin;
 
 create table if not exists public.user_roles (

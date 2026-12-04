@@ -57,7 +57,7 @@ export default function AdminScreen() {
       <ConectaHeader />
       {access === 'checking' || authLoading ? (
         <View className="flex-1 items-center justify-center gap-3">
-          <ActivityIndicator accessibilityLabel="Verificando acceso de administración" color="#1B3B2E" />
+          <ActivityIndicator accessibilityLabel="Verificando acceso de administración" color="#0F5C4C" />
           <Text className="text-sm text-muted-foreground">Verificando permisos…</Text>
         </View>
       ) : access !== 'allowed' ? (

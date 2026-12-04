@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, Text, View } from 'react-native';
 
-import { getContentStatusLabel } from '@/lib/public-content';
 import type { BusinessRow } from '@/lib/supabase';
 import { supabase } from '@/lib/supabase';
+import { ContentStatusBadge } from '@/components/conectamx/status-badge';
 
 export function AdminBusinessReview() {
   const [businesses, setBusinesses] = useState<BusinessRow[]>([]);
@@ -17,12 +17,12 @@ export function AdminBusinessReview() {
     const { data, error } = await supabase
       .from('businesses')
       .select('*')
-      .eq('status', 'pending')
+      .in('status', ['pending', 'draft'])
       .order('created_at', { ascending: true });
 
     if (error) {
       console.error('Could not load businesses for review:', error);
-      setErrorMessage('No se pudieron cargar los negocios pendientes.');
+      setErrorMessage('No se pudieron cargar los negocios pendientes y borradores.');
     } else {
       setBusinesses(data ?? []);
     }
@@ -55,10 +55,12 @@ export function AdminBusinessReview() {
         Al aprobar, el negocio aparecerá en el directorio. Si su dueño lo edita, volverá a revisión.
       </Text>
       {loading ? (
-        <ActivityIndicator accessibilityLabel="Cargando negocios pendientes" color="#1B3B2E" className="mt-5" />
+        <ActivityIndicator accessibilityLabel="Cargando negocios pendientes" color="#0F5C4C" className="mt-5" />
       ) : errorMessage ? (
         <View className="rounded-xl bg-card p-4">
-          <Text accessibilityRole="alert" className="text-sm text-foreground">{errorMessage}</Text>
+          <Text accessibilityRole="alert" className="text-sm text-foreground">
+            {errorMessage}
+          </Text>
           <Pressable
             accessibilityRole="button"
             onPress={() => void loadBusinesses()}
@@ -68,7 +70,7 @@ export function AdminBusinessReview() {
         </View>
       ) : businesses.length === 0 ? (
         <Text className="rounded-xl bg-card p-4 text-sm text-muted-foreground">
-          No hay negocios pendientes de revisión.
+          No hay negocios pendientes ni borradores de revisión.
         </Text>
       ) : (
         businesses.map((business) => (
@@ -78,9 +80,7 @@ export function AdminBusinessReview() {
               {business.category} · {business.municipality}
             </Text>
             <Text className="mt-2 text-sm text-foreground">Contacto: {business.contact}</Text>
-            <Text className="mt-1 text-xs text-primary">
-              Estado: {getContentStatusLabel(business.status)}
-            </Text>
+            <ContentStatusBadge status={business.status} />
             <View className="mt-3 flex-row gap-2">
               <Pressable
                 accessibilityRole="button"

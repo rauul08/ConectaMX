@@ -3,8 +3,8 @@ import { Bell, MessageCircle } from 'lucide-react-native';
 import { useCallback, useState } from 'react';
 import { ActivityIndicator, Text, View } from 'react-native';
 
-import { IconCircle } from '@/components/handyhub/icon-circle';
-import { ScreenHeader } from '@/components/handyhub/screen-header';
+import { IconCircle } from '@/components/shared/icon-circle';
+import { ScreenHeader } from '@/components/shared/screen-header';
 import type { DbNotification } from '@/lib/supabase';
 import { supabase } from '@/lib/supabase';
 import { cn } from '@/lib/utils';
@@ -44,17 +44,17 @@ export default function Notifications() {
 
   return (
     <View className="flex-1 bg-background">
-      <ScreenHeader title="Notifications" back="/home" />
+      <ScreenHeader title="Notificaciones" back="/home" />
       <View className="flex-1 px-5">
         {!loaded ? (
           <View className="flex-1 items-center justify-center">
-            <ActivityIndicator color="#1B3B2E" />
+            <ActivityIndicator color="#0F5C4C" />
           </View>
         ) : items.length === 0 ? (
           <View className="flex-1 items-center justify-center">
             <IconCircle icon={Bell} size={26} circle={64} />
             <Text className="mt-4 text-sm text-muted-foreground">
-              No notifications yet.
+              Aún no tienes notificaciones.
             </Text>
           </View>
         ) : (

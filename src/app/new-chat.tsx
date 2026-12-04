@@ -3,8 +3,8 @@ import { MessageSquarePlus } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-native';
 
-import { ScreenHeader } from '@/components/handyhub/screen-header';
-import { categories } from '@/lib/handyhub-data';
+import { ScreenHeader } from '@/components/shared/screen-header';
+import { categories } from '@/lib/service-demo-data';
 import type { Profile } from '@/lib/supabase';
 import { supabase } from '@/lib/supabase';
 
@@ -43,13 +43,13 @@ export default function NewChat() {
       <ScreenHeader title="New chat" back="/messages" />
       <ScrollView className="flex-1 px-5 pb-8">
         <View className="mb-2 flex-row items-center gap-2 pt-2">
-          <MessageSquarePlus size={16} color="#1B3B2E" />
+          <MessageSquarePlus size={16} color="#0F5C4C" />
           <Text className="text-xs text-muted-foreground">
             Pick a worker to start a fresh conversation.
           </Text>
         </View>
         {loading ? (
-          <ActivityIndicator className="mt-10" color="#1B3B2E" />
+          <ActivityIndicator className="mt-10" color="#0F5C4C" />
         ) : (
           workers.map((w, i) => (
             <Pressable

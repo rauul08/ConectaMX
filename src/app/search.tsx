@@ -141,12 +141,12 @@ export default function SearchScreen() {
       <View className="px-5 pt-5">
         <Text className="text-2xl font-bold text-foreground">Buscar</Text>
         <View className="mt-4 min-h-12 flex-row items-center gap-2 rounded-xl border border-border bg-card px-4">
-          <Search size={18} color="#5F6B62" />
+          <Search size={18} color="#475569" />
           <TextInput
             value={query}
             onChangeText={setQuery}
             placeholder="¿Qué estás buscando?"
-            placeholderTextColor="#5F6B62"
+            placeholderTextColor="#475569"
             accessibilityLabel="Buscar en todo ConectaMX"
             returnKeyType="search"
             className="min-h-12 flex-1 text-sm text-foreground"
@@ -161,7 +161,7 @@ export default function SearchScreen() {
           </Text>
         ) : loading ? (
           <View className="items-center gap-3 py-12">
-            <ActivityIndicator accessibilityLabel="Buscando publicaciones" color="#1B3B2E" size="large" />
+            <ActivityIndicator accessibilityLabel="Buscando publicaciones" color="#0F5C4C" size="large" />
             <Text className="text-sm text-muted-foreground">Buscando publicaciones…</Text>
           </View>
         ) : errorMessage ? (

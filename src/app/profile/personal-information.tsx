@@ -4,8 +4,8 @@ import { useEffect, useState } from 'react';
 import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { showAlert } from '@/lib/alert';
 
-import { ScreenHeader } from '@/components/handyhub/screen-header';
-import { categories } from '@/lib/handyhub-data';
+import { ScreenHeader } from '@/components/shared/screen-header';
+import { categories } from '@/lib/service-demo-data';
 import type { Session, UserRole } from '@/lib/store';
 import { getSession, saveSession } from '@/lib/store';
 import { cn } from '@/lib/utils';
@@ -51,47 +51,47 @@ export default function PersonalInformation() {
       <ScrollView className="flex-1 px-7 pb-10">
         <View className="mt-4 space-y-3">
           <View className="flex-row items-center gap-3 rounded-xl bg-card px-4 py-3.5">
-            <User size={16} color="#5F6B62" />
+            <User size={16} color="#475569" />
             <TextInput
               value={name}
               onChangeText={setName}
               autoComplete="name"
               placeholder="Full name"
-              placeholderTextColor="#5F6B62"
+              placeholderTextColor="#475569"
               className="flex-1 bg-transparent text-sm"
             />
           </View>
           <View className="flex-row items-center gap-3 rounded-xl bg-card px-4 py-3.5">
-            <Mail size={16} color="#5F6B62" />
+            <Mail size={16} color="#475569" />
             <TextInput
               value={email}
               onChangeText={setEmail}
               keyboardType="email-address"
               autoComplete="email"
               placeholder="Email address"
-              placeholderTextColor="#5F6B62"
+              placeholderTextColor="#475569"
               className="flex-1 bg-transparent text-sm"
             />
           </View>
           <View className="flex-row items-center gap-3 rounded-xl bg-card px-4 py-3.5">
-            <Phone size={16} color="#5F6B62" />
+            <Phone size={16} color="#475569" />
             <TextInput
               value={phone}
               onChangeText={setPhone}
               keyboardType="phone-pad"
               autoComplete="tel"
               placeholder="Phone number"
-              placeholderTextColor="#5F6B62"
+              placeholderTextColor="#475569"
               className="flex-1 bg-transparent text-sm"
             />
           </View>
           <View className="flex-row items-center gap-3 rounded-xl bg-card px-4 py-3.5">
-            <MapPin size={16} color="#5F6B62" />
+            <MapPin size={16} color="#475569" />
             <TextInput
               value={location}
               onChangeText={setLocation}
               placeholder="Suburb / area"
-              placeholderTextColor="#5F6B62"
+              placeholderTextColor="#475569"
               className="flex-1 bg-transparent text-sm"
             />
           </View>
@@ -100,7 +100,7 @@ export default function PersonalInformation() {
               <Pressable
                 onPress={() => setSpecialtyOpen((o) => !o)}
                 className="flex-row items-center gap-3 rounded-xl bg-card px-4 py-3.5">
-                <Wrench size={16} color="#5F6B62" />
+                <Wrench size={16} color="#475569" />
                 <Text
                   className={cn(
                     'flex-1 text-sm',
@@ -108,7 +108,7 @@ export default function PersonalInformation() {
                   )}>
                   {selectedSpecialty?.name || 'What do you specialise in?'}
                 </Text>
-                <ChevronDown size={16} color="#5F6B62" />
+                <ChevronDown size={16} color="#475569" />
               </Pressable>
               {specialtyOpen ? (
                 <View className="mt-1 overflow-hidden rounded-xl bg-card">
@@ -133,7 +133,7 @@ export default function PersonalInformation() {
             </View>
           ) : null}
           <View className="flex-row items-center gap-3 rounded-xl bg-card px-4 py-3.5">
-            <Lock size={16} color="#5F6B62" />
+            <Lock size={16} color="#475569" />
             <Text className="flex-1 text-sm text-muted-foreground">Password</Text>
             <Pressable onPress={() => router.push('/forgot-password')}>
               <Text className="text-sm font-medium text-primary">Change</Text>

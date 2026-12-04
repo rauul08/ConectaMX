@@ -2,12 +2,12 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 
-import { ScreenHeader } from '@/components/handyhub/screen-header';
+import { ScreenHeader } from '@/components/shared/screen-header';
 import { cn } from '@/lib/utils';
 
 const roles = [
-  { key: 'client', emoji: '🙋🏽‍♀️', title: 'I need a service', body: 'Find trusted help nearby, when you need it.' },
-  { key: 'worker', emoji: '👷🏾‍♂️', title: 'I offer services', body: 'Get hired for work close to home.' },
+  { key: 'client', emoji: '🙋🏽‍♀️', title: 'Quiero explorar', body: 'Consulta empleo, apoyos, cursos y negocios locales.' },
+  { key: 'worker', emoji: '🏪', title: 'Quiero participar', body: 'Regístrate para guardar publicaciones y administrar tu negocio.' },
 ] as const;
 
 export default function RolePicker() {
@@ -17,8 +17,8 @@ export default function RolePicker() {
     <View className="flex-1 bg-background">
       <ScreenHeader back="/onboarding" />
       <View className="flex-1 px-7">
-        <Text className="text-2xl font-bold">Choose your role</Text>
-        <Text className="mt-2 text-sm text-muted-foreground">Select how you want to use HandyHub.</Text>
+        <Text className="text-2xl font-bold">¿Cómo quieres participar?</Text>
+        <Text className="mt-2 text-sm text-muted-foreground">Elige la opción que mejor describe lo que necesitas.</Text>
         <View className="mt-8 space-y-4">
           {roles.map((r) => (
             <Pressable
@@ -43,7 +43,7 @@ export default function RolePicker() {
         <Pressable
           onPress={() => router.push(`/signup?role=${role}`)}
           className="w-full rounded-xl bg-primary px-6 py-3.5">
-          <Text className="text-center text-sm font-semibold text-primary-foreground">Next</Text>
+          <Text className="text-center text-sm font-semibold text-primary-foreground">Continuar</Text>
         </Pressable>
       </View>
     </View>

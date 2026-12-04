@@ -18,29 +18,33 @@ export function useAuthUser(): AuthUserState {
 
   useEffect(() => {
     let active = true;
+    let receivedAuthEvent = false;
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, session) => {
+      receivedAuthEvent = true;
       if (active) {
         setState({ user: session?.user ?? null, loading: false, error: null });
       }
     });
 
-    const loadUser = async () => {
+    const loadSession = async () => {
       try {
-        const { data, error } = await supabase.auth.getUser();
-        if (!active) return;
+        const { data, error } = await supabase.auth.getSession();
+        if (!active || receivedAuthEvent) return;
         if (error) {
           setState({ user: null, loading: false, error });
           return;
         }
-        setState({ user: data.user, loading: false, error: null });
+        setState({ user: data.session?.user ?? null, loading: false, error: null });
       } catch (error) {
-        if (active) setState({ user: null, loading: false, error });
+        if (active && !receivedAuthEvent) {
+          setState({ user: null, loading: false, error });
+        }
       }
     };
 
-    void loadUser();
+    void loadSession();
     return () => {
       active = false;
       subscription.unsubscribe();

@@ -4,8 +4,9 @@ import { useState } from 'react';
 import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { showAlert } from '@/lib/alert';
 
-import { ScreenHeader } from '@/components/handyhub/screen-header';
-import { categories } from '@/lib/handyhub-data';
+import { ConectaBrandMark } from '@/components/conectamx/brand-mark';
+import { ScreenHeader } from '@/components/shared/screen-header';
+import { categories } from '@/lib/service-demo-data';
 import type { UserRole } from '@/lib/store';
 import { saveSession } from '@/lib/store';
 import { getAuthRedirectUrl } from '@/lib/auth-redirect';
@@ -29,15 +30,15 @@ export default function SignUp() {
 
   const submit = async () => {
     if (!name.trim() || !email.trim() || !phone.trim() || !password) {
-      showAlert('Missing details', 'Please fill in every field.');
+      showAlert('Faltan datos', 'Completa los campos obligatorios.');
       return;
     }
     if (password !== confirm) {
-      showAlert('Passwords do not match', 'Please re-enter your password.');
+      showAlert('Las contraseñas no coinciden', 'Escribe la misma contraseña en ambos campos.');
       return;
     }
     if (role === 'worker' && !specialty) {
-      showAlert('Select your trade', 'Please choose what service you specialise in.');
+      showAlert('Selecciona tu especialidad', 'Elige el servicio que ofreces.');
       return;
     }
     setSubmitting(true);
@@ -57,13 +58,14 @@ export default function SignUp() {
     });
     setSubmitting(false);
     if (error) {
-      showAlert('Sign up failed', error.message);
+      console.error('Could not create account:', error);
+      showAlert('No se pudo crear la cuenta', 'Revisa tus datos e inténtalo de nuevo.');
       return;
     }
     if (!data.session) {
       showAlert(
-        'Check your email',
-        "Please confirm your email address using the link we sent. You'll be signed in automatically.",
+        'Confirma tu correo',
+        'Abre el enlace que te enviamos para confirmar tu cuenta y continuar.',
       );
       return;
     }
@@ -79,7 +81,8 @@ export default function SignUp() {
       specialty,
     });
     if (profileError) {
-      showAlert('Sign up failed', profileError.message);
+      console.error('Could not create account profile:', profileError);
+      showAlert('No se pudo completar el registro', 'Inténtalo de nuevo más tarde.');
       return;
     }
     await saveSession({
@@ -97,54 +100,58 @@ export default function SignUp() {
     <View className="flex-1 bg-background">
       <ScreenHeader back="/role" />
       <ScrollView className="flex-1 px-7 pb-10">
-        <Text className="text-2xl font-bold">Create your account</Text>
+        <View className="mb-4 flex-row items-center gap-3">
+          <ConectaBrandMark size={24} />
+          <Text className="text-xl font-bold text-primary">ConectaMX</Text>
+        </View>
+        <Text className="text-2xl font-bold">Crea tu cuenta</Text>
         <Text className="mt-2 text-sm text-muted-foreground">
-          It only takes a minute to get set up.
+          Regístrate para guardar publicaciones y participar en la comunidad.
         </Text>
         <View className="mt-7 space-y-3">
           <View className="flex-row items-center gap-3 rounded-xl bg-card px-4 py-3.5">
-            <User size={16} color="#5F6B62" />
+            <User size={16} color="#475569" />
             <TextInput
               value={name}
               onChangeText={setName}
               autoComplete="name"
-              placeholder="Full name"
-              placeholderTextColor="#5F6B62"
+              placeholder="Nombre completo"
+              placeholderTextColor="#475569"
               className="flex-1 bg-transparent text-sm"
             />
           </View>
           <View className="flex-row items-center gap-3 rounded-xl bg-card px-4 py-3.5">
-            <Mail size={16} color="#5F6B62" />
+            <Mail size={16} color="#475569" />
             <TextInput
               value={email}
               onChangeText={setEmail}
               keyboardType="email-address"
               autoComplete="email"
-              placeholder="Email address"
-              placeholderTextColor="#5F6B62"
+              placeholder="Correo electrónico"
+              placeholderTextColor="#475569"
               className="flex-1 bg-transparent text-sm"
             />
           </View>
           <View className="flex-row items-center gap-3 rounded-xl bg-card px-4 py-3.5">
-            <Phone size={16} color="#5F6B62" />
+            <Phone size={16} color="#475569" />
             <TextInput
               value={phone}
               onChangeText={setPhone}
               keyboardType="phone-pad"
               autoComplete="tel"
-              placeholder="Phone number"
-              placeholderTextColor="#5F6B62"
+              placeholder="Teléfono"
+              placeholderTextColor="#475569"
               className="flex-1 bg-transparent text-sm"
             />
           </View>
           <View className="flex-row items-center gap-3 rounded-xl bg-card px-4 py-3.5">
-            <MapPin size={16} color="#5F6B62" />
+            <MapPin size={16} color="#475569" />
             <TextInput
               value={location}
               onChangeText={setLocation}
               autoComplete="street-address"
-              placeholder="Suburb / area"
-              placeholderTextColor="#5F6B62"
+              placeholder="Municipio o localidad"
+              placeholderTextColor="#475569"
               className="flex-1 bg-transparent text-sm"
             />
           </View>
@@ -153,15 +160,15 @@ export default function SignUp() {
               <Pressable
                 onPress={() => setSpecialtyOpen((o) => !o)}
                 className="flex-row items-center gap-3 rounded-xl bg-card px-4 py-3.5">
-                <Wrench size={16} color="#5F6B62" />
+                <Wrench size={16} color="#475569" />
                 <Text
                   className={cn(
                     'flex-1 text-sm',
                     selectedSpecialty ? 'text-foreground' : 'text-muted-foreground',
                   )}>
-                  {selectedSpecialty?.name || 'What do you specialise in?'}
+                  {selectedSpecialty?.name || '¿Qué servicio ofreces?'}
                 </Text>
-                <ChevronDown size={16} color="#5F6B62" />
+                <ChevronDown size={16} color="#475569" />
               </Pressable>
               {specialtyOpen ? (
                 <View className="mt-1 overflow-hidden rounded-xl bg-card">
@@ -186,26 +193,26 @@ export default function SignUp() {
             </View>
           ) : null}
           <View className="flex-row items-center gap-3 rounded-xl bg-card px-4 py-3.5">
-            <Lock size={16} color="#5F6B62" />
+            <Lock size={16} color="#475569" />
             <TextInput
               value={password}
               onChangeText={setPassword}
               secureTextEntry
               autoComplete="new-password"
-              placeholder="Password"
-              placeholderTextColor="#5F6B62"
+              placeholder="Contraseña"
+              placeholderTextColor="#475569"
               className="flex-1 bg-transparent text-sm"
             />
           </View>
           <View className="flex-row items-center gap-3 rounded-xl bg-card px-4 py-3.5">
-            <Lock size={16} color="#5F6B62" />
+            <Lock size={16} color="#475569" />
             <TextInput
               value={confirm}
               onChangeText={setConfirm}
               secureTextEntry
               autoComplete="new-password"
-              placeholder="Confirm password"
-              placeholderTextColor="#5F6B62"
+              placeholder="Confirma tu contraseña"
+              placeholderTextColor="#475569"
               className="flex-1 bg-transparent text-sm"
             />
           </View>
@@ -215,13 +222,13 @@ export default function SignUp() {
           disabled={submitting}
           className="mt-7 w-full rounded-xl bg-primary px-6 py-3.5 opacity-100 disabled:opacity-60">
           <Text className="text-center text-sm font-semibold text-primary-foreground">
-            {submitting ? 'Creating account…' : 'Sign up'}
+            {submitting ? 'Creando cuenta…' : 'Crear cuenta'}
           </Text>
         </Pressable>
         <Text className="mt-5 text-center text-sm text-muted-foreground">
-          Already have an account?{' '}
+          ¿Ya tienes cuenta?{' '}
           <Link href="/login" className="font-semibold text-primary">
-            Log in
+            Iniciar sesión
           </Link>
         </Text>
       </ScrollView>

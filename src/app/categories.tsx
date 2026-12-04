@@ -29,7 +29,7 @@ export default function CategoriesScreen() {
                 accessibilityRole="link"
                 accessibilityLabel={`Explorar ${title}. ${description}`}
                 className="min-h-20 flex-row items-center gap-4 rounded-2xl border border-border bg-card p-4">
-                <Icon size={24} color="#1B3B2E" />
+                <Icon size={24} color="#0F5C4C" />
                 <View className="flex-1">
                   <Text className="text-base font-semibold text-foreground">{title}</Text>
                   <Text className="mt-1 text-sm text-muted-foreground">{description}</Text>

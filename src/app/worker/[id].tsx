@@ -3,10 +3,10 @@ import { BadgeCheck, Clock, MapPin, MessageCircle } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-native';
 
-import { ScreenHeader } from '@/components/handyhub/screen-header';
-import { Stars } from '@/components/handyhub/stars';
-import { categories, workers } from '@/lib/handyhub-data';
-import type { Worker } from '@/lib/handyhub-data';
+import { ScreenHeader } from '@/components/shared/screen-header';
+import { Stars } from '@/components/shared/stars';
+import { categories, workers } from '@/lib/service-demo-data';
+import type { Worker } from '@/lib/service-demo-data';
 import type { Profile } from '@/lib/supabase';
 import { supabase } from '@/lib/supabase';
 
@@ -39,7 +39,7 @@ export default function WorkerProfile() {
   if (loading) {
     return (
       <View className="flex-1 items-center justify-center bg-background">
-        <ActivityIndicator color="#1B3B2E" />
+        <ActivityIndicator color="#0F5C4C" />
       </View>
     );
   }
@@ -67,30 +67,31 @@ export default function WorkerProfile() {
           <View className="mt-6 space-y-2 rounded-2xl bg-card p-4">
             {profile.location ? (
               <View className="flex-row items-center gap-2">
-                <MapPin size={16} color="#1B3B2E" />
+                <MapPin size={16} color="#0F5C4C" />
                 <Text className="text-sm">{profile.location}</Text>
               </View>
             ) : null}
             <View className="flex-row items-center gap-2">
-              <Clock size={16} color="#1B3B2E" />
+              <Clock size={16} color="#0F5C4C" />
               <Text className="text-sm">Responds within 1 hour</Text>
             </View>
             <View className="flex-row items-center gap-2">
-              <BadgeCheck size={16} color="#1B3B2E" />
+              <BadgeCheck size={16} color="#0F5C4C" />
               <Text className="text-sm">ID verified</Text>
             </View>
           </View>
 
           <Text className="mt-6 text-base font-semibold">About</Text>
           <Text className="mt-1 text-sm text-muted-foreground">
-            {profile.about || `${profile.full_name} is a ${specialty.toLowerCase()} on HandyHub.`}
+            {profile.about ||
+              `${profile.full_name} ofrece servicios de ${specialty.toLowerCase()} en ConectaMX.`}
           </Text>
         </ScrollView>
 
         <View className="flex-row gap-3 bg-background/95 px-5 pb-8 pt-3">
           <Link href={`/chat/${profile.id}`} asChild>
             <Pressable className="h-12 w-12 items-center justify-center rounded-full bg-brand-forest">
-              <MessageCircle size={20} color="#8CB84A" />
+              <MessageCircle size={20} color="#B45309" />
             </Pressable>
           </Link>
           <Link href="/request" asChild>
@@ -123,7 +124,7 @@ export default function WorkerProfile() {
           </View>
           <View className="mt-3 flex-row items-center gap-1.5">
             <Text className="text-xl font-bold">{worker.name}</Text>
-            {worker.verified && <BadgeCheck size={20} color="#1B3B2E" />}
+            {worker.verified && <BadgeCheck size={20} color="#0F5C4C" />}
           </View>
           <Text className="text-sm text-muted-foreground">{worker.trade}</Text>
           <Link href={`/reviews/${worker.id}`} asChild>
@@ -137,15 +138,15 @@ export default function WorkerProfile() {
 
         <View className="mt-6 space-y-2 rounded-2xl bg-card p-4">
           <View className="flex-row items-center gap-2">
-            <MapPin size={16} color="#1B3B2E" />
+            <MapPin size={16} color="#0F5C4C" />
             <Text className="text-sm">{worker.distance}</Text>
           </View>
           <View className="flex-row items-center gap-2">
-            <Clock size={16} color="#1B3B2E" />
+            <Clock size={16} color="#0F5C4C" />
             <Text className="text-sm">Responds within 1 hour</Text>
           </View>
           <View className="flex-row items-center gap-2">
-            <BadgeCheck size={16} color="#1B3B2E" />
+            <BadgeCheck size={16} color="#0F5C4C" />
             <Text className="text-sm">ID verified {'\u00B7'} {worker.rate}</Text>
           </View>
         </View>
@@ -168,7 +169,7 @@ export default function WorkerProfile() {
       <View className="flex-row gap-3 bg-background/95 px-5 pb-8 pt-3">
         <Link href={`/chat/${worker.id}`} asChild>
           <Pressable className="h-12 w-12 items-center justify-center rounded-full bg-brand-forest">
-            <MessageCircle size={20} color="#8CB84A" />
+            <MessageCircle size={20} color="#B45309" />
           </Pressable>
         </Link>
         <Link href="/request" asChild>

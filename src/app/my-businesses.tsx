@@ -11,9 +11,10 @@ import {
 } from 'react-native';
 
 import { ConectaHeader } from '@/components/conectamx/header';
+import { ContentStatusBadge } from '@/components/conectamx/status-badge';
 import { useAuthUser } from '@/hooks/use-auth-user';
 import { showAlert } from '@/lib/alert';
-import { getContentStatusLabel, getMexicanPhoneNumber } from '@/lib/public-content';
+import { getMexicanPhoneNumber } from '@/lib/public-content';
 import type { BusinessRow } from '@/lib/supabase';
 import { supabase } from '@/lib/supabase';
 
@@ -117,6 +118,7 @@ export default function MyBusinessesScreen() {
       category: form.category.trim(),
       municipality: form.municipality.trim(),
       contact: form.contact.trim(),
+      status: 'pending' as const,
       privacy_consent_at: new Date().toISOString(),
     };
     let saveError: unknown = null;
@@ -168,7 +170,7 @@ export default function MyBusinessesScreen() {
         </Text>
 
         {authLoading ? (
-          <ActivityIndicator accessibilityLabel="Consultando sesión" color="#1B3B2E" className="mt-8" />
+          <ActivityIndicator accessibilityLabel="Consultando sesión" color="#0F5C4C" className="mt-8" />
         ) : !user ? (
           <View className="mt-5 rounded-2xl bg-card p-5">
             <Text className="text-sm leading-5 text-foreground">
@@ -212,7 +214,7 @@ export default function MyBusinessesScreen() {
                   onChangeText={(name) => setForm((current) => ({ ...current, name }))}
                   accessibilityLabel="Nombre del negocio"
                   placeholder="Nombre del negocio"
-                  placeholderTextColor="#5F6B62"
+                  placeholderTextColor="#475569"
                   maxLength={120}
                   className="min-h-12 rounded-xl border border-border bg-background px-3 text-sm text-foreground"
                 />
@@ -221,7 +223,7 @@ export default function MyBusinessesScreen() {
                   onChangeText={(category) => setForm((current) => ({ ...current, category }))}
                   accessibilityLabel="Giro o categoría"
                   placeholder="Giro o categoría"
-                  placeholderTextColor="#5F6B62"
+                  placeholderTextColor="#475569"
                   maxLength={100}
                   className="min-h-12 rounded-xl border border-border bg-background px-3 text-sm text-foreground"
                 />
@@ -230,7 +232,7 @@ export default function MyBusinessesScreen() {
                   onChangeText={(municipality) => setForm((current) => ({ ...current, municipality }))}
                   accessibilityLabel="Municipio"
                   placeholder="Municipio"
-                  placeholderTextColor="#5F6B62"
+                  placeholderTextColor="#475569"
                   maxLength={100}
                   className="min-h-12 rounded-xl border border-border bg-background px-3 text-sm text-foreground"
                 />
@@ -239,7 +241,7 @@ export default function MyBusinessesScreen() {
                   onChangeText={(contact) => setForm((current) => ({ ...current, contact }))}
                   accessibilityLabel="Teléfono o WhatsApp de contacto"
                   placeholder="Teléfono o WhatsApp (10 dígitos)"
-                  placeholderTextColor="#5F6B62"
+                  placeholderTextColor="#475569"
                   keyboardType="phone-pad"
                   maxLength={24}
                   className="min-h-12 rounded-xl border border-border bg-background px-3 text-sm text-foreground"
@@ -254,9 +256,9 @@ export default function MyBusinessesScreen() {
                   onPress={() => setConsentAccepted((accepted) => !accepted)}
                   className="min-h-12 flex-row items-center gap-2">
                   {consentAccepted ? (
-                    <CheckCircle2 size={21} color="#1B3B2E" />
+                    <CheckCircle2 size={21} color="#0F5C4C" />
                   ) : (
-                    <Circle size={21} color="#5F6B62" />
+                    <Circle size={21} color="#475569" />
                   )}
                   <Text className="flex-1 text-sm text-foreground">
                     Acepto el aviso de privacidad y que se publique este contacto si se aprueba el negocio.
@@ -287,7 +289,7 @@ export default function MyBusinessesScreen() {
             <View className="mt-6">
               <Text className="text-lg font-semibold text-foreground">Tus publicaciones</Text>
               {loadingBusinesses ? (
-                <ActivityIndicator accessibilityLabel="Cargando negocios" color="#1B3B2E" className="mt-5" />
+                <ActivityIndicator accessibilityLabel="Cargando negocios" color="#0F5C4C" className="mt-5" />
               ) : loadError ? (
                 <Text accessibilityRole="alert" className="mt-3 rounded-xl bg-card p-4 text-sm text-foreground">
                   {loadError}
@@ -301,15 +303,15 @@ export default function MyBusinessesScreen() {
                   {businesses.map((business) => (
                     <View key={business.id} className="rounded-2xl border border-border bg-card p-4">
                       <View className="flex-row items-start gap-3">
-                        <Store size={20} color="#1B3B2E" />
+                        <Store size={20} color="#0F5C4C" />
                         <View className="flex-1">
                           <Text className="text-base font-semibold text-foreground">{business.name}</Text>
                           <Text className="mt-1 text-sm text-muted-foreground">
                             {business.category} · {business.municipality}
                           </Text>
-                          <Text className="mt-2 text-xs font-medium text-primary">
-                            Estado: {getContentStatusLabel(business.status)}
-                          </Text>
+                          <View className="mt-2">
+                            <ContentStatusBadge status={business.status} />
+                          </View>
                         </View>
                       </View>
                       <Pressable

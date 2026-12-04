@@ -6,7 +6,7 @@ import { showAlert } from '@/lib/alert';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { RealtimeChannel } from '@supabase/supabase-js';
 
-import { ScreenHeader } from '@/components/handyhub/screen-header';
+import { ScreenHeader } from '@/components/shared/screen-header';
 import type { DbMessage, Profile } from '@/lib/supabase';
 import { supabase } from '@/lib/supabase';
 import { cn } from '@/lib/utils';
@@ -119,7 +119,7 @@ export default function Chat() {
   if (loading) {
     return (
       <View className="flex-1 items-center justify-center bg-background">
-        <ActivityIndicator color="#1B3B2E" />
+        <ActivityIndicator color="#0F5C4C" />
       </View>
     );
   }
@@ -181,7 +181,7 @@ export default function Chat() {
           value={draft}
           onChangeText={setDraft}
           placeholder="Type a message\u2026"
-          placeholderTextColor="#5F6B62"
+          placeholderTextColor="#475569"
           className="flex-1 rounded-full bg-card px-4 py-3 text-sm"
         />
         <Pressable

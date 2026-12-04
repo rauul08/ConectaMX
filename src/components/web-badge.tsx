@@ -1,29 +1,15 @@
 import { version } from 'expo/package.json';
-import { Image } from 'expo-image';
-import { useColorScheme, StyleSheet } from 'react-native';
-
-import { ThemedText } from './themed-text';
-import { ThemedView } from './themed-view';
+import { StyleSheet, Text, View } from 'react-native';
 
 import { Spacing } from '@/constants/theme';
+import { ConectaBrandMark } from '@/components/conectamx/brand-mark';
 
 export function WebBadge() {
-  const scheme = useColorScheme();
-
   return (
-    <ThemedView style={styles.container}>
-      <ThemedText type="code" themeColor="textSecondary" style={styles.versionText}>
-        v{version}
-      </ThemedText>
-      <Image
-        source={
-          scheme === 'dark'
-            ? require('@/assets/images/expo-badge-white.png')
-            : require('@/assets/images/expo-badge.png')
-        }
-        style={styles.badgeImage}
-      />
-    </ThemedView>
+    <View style={styles.container}>
+      <ConectaBrandMark size={20} />
+      <Text style={styles.brandText}>ConectaMX · v{version}</Text>
+    </View>
   );
 }
 
@@ -33,11 +19,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: Spacing.two,
   },
-  versionText: {
+  brandText: {
+    color: '#0F172A',
     textAlign: 'center',
-  },
-  badgeImage: {
-    width: 123,
-    aspectRatio: 123 / 24,
   },
 });

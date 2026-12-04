@@ -26,12 +26,12 @@ export default function BusinessesScreen() {
       accessibilityLabel={`Ver negocio ${business.name}, giro ${business.category}, ${business.municipality}`}
       onPress={() => router.push(getContentHref('businesses', business.id))}
       className="min-h-24 flex-row items-start gap-3 rounded-2xl border border-border bg-card p-4">
-      <Store size={20} color="#1B3B2E" />
+      <Store size={20} color="#0F5C4C" />
       <View className="flex-1">
         <Text className="text-base font-semibold text-foreground">{business.name}</Text>
         <Text className="mt-1 text-sm text-muted-foreground">{business.category}</Text>
         <View className="mt-3 flex-row items-center gap-1">
-          <MapPin size={15} color="#5F6B62" />
+          <MapPin size={15} color="#475569" />
           <Text className="text-xs text-muted-foreground">{business.municipality}</Text>
         </View>
       </View>

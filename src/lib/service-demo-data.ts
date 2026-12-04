@@ -28,14 +28,14 @@ export type Notification = {
 };
 
 export const categories: Category[] = [
-  { slug: 'cleaning', name: 'Cleaning', icon: 'sparkles', blurb: 'Sparkling homes and offices, done right.' },
-  { slug: 'plumbing', name: 'Plumbing', icon: 'droplet', blurb: 'Leaks, blockages and installations.' },
-  { slug: 'electrical', name: 'Electrical', icon: 'zap', blurb: 'Safe wiring, repairs and fittings.' },
-  { slug: 'painting', name: 'Painting', icon: 'paint-bucket', blurb: 'Interior and exterior makeovers.' },
-  { slug: 'moving', name: 'Moving', icon: 'truck', blurb: 'Careful moves, across town and beyond.' },
-  { slug: 'gardening', name: 'Gardening', icon: 'flower', blurb: 'Lawns, pruning and tidy yards.' },
-  { slug: 'repairs', name: 'Repairs', icon: 'wrench', blurb: 'General fixes around the house.' },
-  { slug: 'carpentry', name: 'Carpentry', icon: 'hammer', blurb: 'Custom woodwork and joinery.' },
+  { slug: 'cleaning', name: 'Limpieza', icon: 'sparkles', blurb: 'Servicios de limpieza para hogares y espacios de trabajo.' },
+  { slug: 'plumbing', name: 'Plomería', icon: 'droplet', blurb: 'Reparación de fugas, tuberías e instalaciones.' },
+  { slug: 'electrical', name: 'Electricidad', icon: 'zap', blurb: 'Instalaciones y reparaciones eléctricas.' },
+  { slug: 'painting', name: 'Pintura', icon: 'paint-bucket', blurb: 'Trabajos de pintura para interiores y exteriores.' },
+  { slug: 'moving', name: 'Mudanzas', icon: 'truck', blurb: 'Apoyo para trasladar muebles y pertenencias.' },
+  { slug: 'gardening', name: 'Jardinería', icon: 'flower', blurb: 'Cuidado de jardines, poda y mantenimiento.' },
+  { slug: 'repairs', name: 'Reparaciones', icon: 'wrench', blurb: 'Reparaciones generales para el hogar.' },
+  { slug: 'carpentry', name: 'Carpintería', icon: 'hammer', blurb: 'Fabricación y reparación de muebles de madera.' },
 ];
 
 export const workers: Worker[] = [

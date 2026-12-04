@@ -3,7 +3,7 @@ import { MessageSquarePlus, MessagesSquare } from 'lucide-react-native';
 import { useCallback, useState } from 'react';
 import { ActivityIndicator, Pressable, Text, View } from 'react-native';
 
-import { ScreenHeader } from '@/components/handyhub/screen-header';
+import { ScreenHeader } from '@/components/shared/screen-header';
 import { supabase } from '@/lib/supabase';
 import { cn } from '@/lib/utils';
 
@@ -87,19 +87,19 @@ export default function Messages() {
         right={
           <Link href="/new-chat" asChild>
             <Pressable className="h-10 w-10 items-center justify-center rounded-full bg-brand-forest" hitSlop={8}>
-              <MessageSquarePlus size={18} color="#8CB84A" />
+              <MessageSquarePlus size={18} color="#B45309" />
             </Pressable>
           </Link>
         }
       />
       {!loaded ? (
         <View className="flex-1 items-center justify-center">
-          <ActivityIndicator color="#1B3B2E" />
+          <ActivityIndicator color="#0F5C4C" />
         </View>
       ) : items.length === 0 ? (
         <View className="flex-1 items-center justify-center px-10">
           <View className="h-16 w-16 items-center justify-center rounded-full bg-brand-forest">
-            <MessagesSquare size={26} color="#8CB84A" />
+            <MessagesSquare size={26} color="#B45309" />
           </View>
           <Text className="mt-4 text-base font-semibold">No chats yet</Text>
           <Text className="mt-1 text-center text-sm text-muted-foreground">

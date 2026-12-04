@@ -1,9 +1,9 @@
 import { useLocalSearchParams } from 'expo-router';
 import { ScrollView, Text, View } from 'react-native';
 
-import { ScreenHeader } from '@/components/handyhub/screen-header';
-import { Stars } from '@/components/handyhub/stars';
-import { ratingBreakdown, reviews, workers } from '@/lib/handyhub-data';
+import { ScreenHeader } from '@/components/shared/screen-header';
+import { Stars } from '@/components/shared/stars';
+import { ratingBreakdown, reviews, workers } from '@/lib/service-demo-data';
 
 export default function Reviews() {
   const { id } = useLocalSearchParams<{ id: string }>();

@@ -23,12 +23,26 @@ export type Conversation = {
   messages: StoredMessage[];
 };
 
-const SESSION_KEY = 'handyhub.session';
-const CONVERSATIONS_KEY = 'handyhub.conversations';
+const SESSION_KEY = 'conectamx.session';
+const CONVERSATIONS_KEY = 'conectamx.conversations';
+const LEGACY_SESSION_KEY = 'handyhub.session';
+const LEGACY_CONVERSATIONS_KEY = 'handyhub.conversations';
+
+async function getMigratedValue(key: string, legacyKey: string): Promise<string | null> {
+  const currentValue = await AsyncStorage.getItem(key);
+  if (currentValue) return currentValue;
+
+  const legacyValue = await AsyncStorage.getItem(legacyKey);
+  if (!legacyValue) return null;
+
+  await AsyncStorage.setItem(key, legacyValue);
+  await AsyncStorage.removeItem(legacyKey);
+  return legacyValue;
+}
 
 export async function getSession(): Promise<Session | null> {
   try {
-    const raw = await AsyncStorage.getItem(SESSION_KEY);
+    const raw = await getMigratedValue(SESSION_KEY, LEGACY_SESSION_KEY);
     return raw ? (JSON.parse(raw) as Session) : null;
   } catch {
     return null;
@@ -40,12 +54,12 @@ export async function saveSession(session: Session): Promise<void> {
 }
 
 export async function clearSession(): Promise<void> {
-  await AsyncStorage.removeItem(SESSION_KEY);
+  await AsyncStorage.multiRemove([SESSION_KEY, LEGACY_SESSION_KEY]);
 }
 
 export async function getConversations(): Promise<Record<string, StoredMessage[]>> {
   try {
-    const raw = await AsyncStorage.getItem(CONVERSATIONS_KEY);
+    const raw = await getMigratedValue(CONVERSATIONS_KEY, LEGACY_CONVERSATIONS_KEY);
     return raw ? (JSON.parse(raw) as Record<string, StoredMessage[]>) : {};
   } catch {
     return {};

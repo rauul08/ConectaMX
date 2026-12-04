@@ -1,6 +1,3 @@
--- Demo records for previewing public ConectaMX screens.
--- These are examples, not current job offers or confirmation of program eligibility.
-
 begin;
 
 insert into public.jobs (

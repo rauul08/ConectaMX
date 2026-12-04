@@ -1,7 +1,7 @@
 import { Link } from 'expo-router';
 import { Pressable, Text, TextInput, View } from 'react-native';
 
-import { ScreenHeader } from '@/components/handyhub/screen-header';
+import { ScreenHeader } from '@/components/shared/screen-header';
 
 export default function ResetPassword() {
   return (
@@ -16,7 +16,7 @@ export default function ResetPassword() {
               secureTextEntry
               autoComplete="new-password"
               placeholder="New password"
-              placeholderTextColor="#5F6B62"
+              placeholderTextColor="#475569"
               className="w-full rounded-xl bg-card px-4 py-3.5 text-sm"
             />
           </View>
@@ -26,7 +26,7 @@ export default function ResetPassword() {
               secureTextEntry
               autoComplete="new-password"
               placeholder="Confirm new password"
-              placeholderTextColor="#5F6B62"
+              placeholderTextColor="#475569"
               className="w-full rounded-xl bg-card px-4 py-3.5 text-sm"
             />
           </View>

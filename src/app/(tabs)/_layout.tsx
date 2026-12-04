@@ -11,7 +11,7 @@ export default function TabsLayout() {
     <NativeTabs
       backgroundColor={colors.background}
       indicatorColor={colors.backgroundElement}
-      labelStyle={{ selected: { color: colors.text } }}>
+      labelStyle={{ selected: { color: colors.primary } }}>
       <NativeTabs.Trigger name="jobs">
         <NativeTabs.Trigger.Label>Empleo</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf="briefcase.fill" md="work_outline" />

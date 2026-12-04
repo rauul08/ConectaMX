@@ -1,100 +1,99 @@
 # ConectaMX
 
-Directorio público de empleo, apoyos, educación y negocios locales. La consulta está disponible sin cuenta en Android, iOS y web.
+ConectaMX reúne información pública de empleo, apoyos, educación y negocios locales. La consulta, búsqueda y filtros están disponibles sin iniciar sesión; para guardar publicaciones, reportar contenido o administrar un negocio sí necesitas una cuenta.
 
+## Antes de empezar
 
+- Node.js compatible con Expo SDK 57.
+- Una cuenta y un proyecto de [Supabase](https://supabase.com).
+- npm y Expo Go para probar en un teléfono.
 
-## Tech stack
+## Puesta en marcha
 
-- [Expo](https://expo.dev) (SDK 57) + [Expo Router](https://docs.expo.dev/router/introduction/) — file-based routing across native and web
-- [React Native](https://reactnative.dev) + [NativeWind](https://www.nativewind.dev) (Tailwind CSS styling)
-- [Supabase](https://supabase.com) — authentication, Postgres database with Row Level Security, realtime chat
-- [Vercel](https://vercel.com) — web hosting and CI/CD
-
-## Features
-
-- Email/password sign-up and login via Supabase Auth, with persistent sessions
-- Client and worker roles selected at sign-up
-- Public listings for jobs, programs, educational resources, and approved businesses
-- Search, municipality/category filters, paginated results, and public detail views
-- **Real job requests** — clients submit service requests that are stored in Postgres
-- Workers see open requests and can accept them (moves from *Requested* to *Ongoing*)
-- Realtime one-on-one chat between users (Supabase realtime subscriptions)
-- Notifications per user, marked read when viewed
-- Profile management and settings
-
-## Project structure
-
-```
-src/
-  app/          # Expo Router screens (file-based routing)
-  components/   # Reusable UI components
-  lib/          # Supabase client, helpers, static demo data
-  constants/    # Theme colours
-supabase/
-  schema.sql    # Database schema — tables + RLS policies
-```
-
-## Running locally
-
-1. Install dependencies:
+1. Instala las dependencias:
 
    ```bash
    npm install
    ```
 
-2. Create a `.env` file in the project root:
+2. Crea un archivo `.env` en la raíz del proyecto:
 
-   ```bash
-   EXPO_PUBLIC_SUPABASE_URL=your-project-url
-   EXPO_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+   ```env
+   EXPO_PUBLIC_SUPABASE_URL=https://tu-proyecto.supabase.co
+   EXPO_PUBLIC_SUPABASE_ANON_KEY=tu-clave-publica
    ```
 
-3. Create the database schema by running [`supabase/schema.sql`](supabase/schema.sql) in the Supabase SQL Editor, then apply the SQL migrations in `supabase/migrations/` in filename order.
+3. En **SQL Editor** de Supabase, ejecuta estos archivos en este orden:
 
-4. To preview the public screens with sample records, run [`supabase/seeds/conectamx_sample_data.sql`](supabase/seeds/conectamx_sample_data.sql) in the Supabase SQL Editor after creating at least one account. The records are marked as demonstrations and are not current job offers or eligibility guidance.
+   1. [`supabase/schema.sql`](supabase/schema.sql): tablas y políticas base del prototipo.
+   2. [`supabase/migrations/conectamx_content_model.sql`](supabase/migrations/conectamx_content_model.sql): negocios, vacantes, apoyos, recursos, favoritos, reportes, roles y políticas de acceso.
+   3. [`supabase/migrations/conectamx_phase3_interactions.sql`](supabase/migrations/conectamx_phase3_interactions.sql): consentimiento de privacidad y envío seguro de reportes.
+   4. Opcional, después de crear al menos una cuenta: [`supabase/seeds/conectamx_sample_data.sql`](supabase/seeds/conectamx_sample_data.sql), para cargar ejemplos de demostración.
 
-5. To test the administration panel, create an account first, then replace the email below and run this in the Supabase SQL Editor:
+   No hay scripts SQL alternativos que debas ejecutar. El seed contiene datos ficticios para revisar las pantallas; no son vacantes vigentes ni una confirmación de elegibilidad para apoyos.
 
-   ```sql
-   insert into public.user_roles (user_id, role)
-   select id, 'admin'
-   from auth.users
-   where email = 'correo-de-prueba@example.com'
-   on conflict (user_id)
-   do update set role = excluded.role;
-   ```
+4. En **Authentication → URL Configuration** de Supabase, configura:
 
-   The `user_roles` table is intentionally managed from trusted SQL, not from the application.
+   - **Site URL:** `http://localhost:8081`
+   - **Redirect URLs** (agrega cada una por separado):
 
-6. Configure Supabase Auth redirects under **Authentication → URL Configuration**:
+     ```text
+     http://localhost:8081/auth/callback
+     exp://**/--/auth/callback
+     conectamx://auth/callback
+     ```
 
-   - Site URL: `http://localhost:8081`
-   - Add each Redirect URL as a separate entry:
-     - `http://localhost:8081/auth/callback`
-     - `exp://**/--/auth/callback`
-     - `handyhubmobile://auth/callback`
+   Expo Go cambia la dirección local del dispositivo; el patrón `exp://**` cubre ese caso. Para un sitio publicado, reemplaza la URL local por el dominio HTTPS y agrega su ruta `/auth/callback`.
 
-   Expo Go uses a changing local host, which is covered by the `exp://**` pattern. For a deployed app, set the Site URL to its HTTPS domain and add its callback URL separately.
-
-7. Start the app:
+5. Inicia el proyecto:
 
    ```bash
    npx expo start
    ```
 
-   Scan the QR code with [Expo Go](https://expo.dev/go), or press `w` to open the web version.
+   Escanea el código QR con Expo Go o presiona `w` para abrir la versión web. Para revisar tipos y estilo, ejecuta `npx tsc --noEmit` y `npm run lint`.
 
-## Deployment
+## Qué puedes hacer
 
-The web version is deployed on Vercel. Build config lives in `vercel.json`; environment variables (`EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY`) are set in the Vercel project settings. Deploying manually:
+### Perfiles
 
-```bash
-npx vercel --prod
+- **R1 — Visitante:** consulta, busca y filtra publicaciones sin crear una cuenta.
+- **R2 — Usuario:** además puede guardar favoritos y reportar publicaciones.
+- **R3 — Negocio:** registra un negocio y edita únicamente sus propios datos.
+- **R4 — Administrador:** revisa negocios, publica información y modera reportes.
+
+### Módulos
+
+- **M1 Inicio:** buscador, accesos a categorías y publicaciones recientes.
+- **M2 Empleo:** vacantes con municipio, fuente y fecha de vigencia.
+- **M3 Apoyos:** programas con dependencia, requisitos, enlace oficial y vigencia.
+- **M4 Educación:** cursos y recursos filtrables por tema.
+- **M5 Negocios:** directorio de negocios aprobados y opciones de contacto.
+- **M6 Cuenta:** perfil, favoritos, consentimiento y acceso a la gestión de negocios.
+- **M7 Panel de administración:** revisión de negocios, contenido y reportes.
+
+## Reglas principales
+
+- Las publicaciones usan los estados `draft`, `pending`, `published`, `expired`, `rejected` y `hidden`.
+- Un negocio nuevo o editado vuelve a `pending`; solo aparece en el directorio después de aprobarse.
+- Vacantes y apoyos necesitan una fuente o enlace y una fecha de vigencia. El contenido vencido no aparece en las consultas públicas.
+- Tres reportes de una publicación la ocultan automáticamente para revisión. Una persona solo puede reportar cada elemento una vez.
+- La cuenta solicita y guarda consentimiento para el uso de datos mínimos; el teléfono de un negocio puede mostrarse públicamente si se aprueba.
+- El dueño de un negocio solo puede editar el suyo. Los permisos importantes también se aplican en Supabase mediante RLS.
+- La información de empleo y apoyos se comparte como referencia: ConectaMX no garantiza conseguir empleo ni recibir un apoyo.
+- La plataforma no cobra pagos, comisiones ni suscripciones.
+
+Para probar el panel, crea primero una cuenta y después asigna el rol desde el SQL Editor:
+
+```sql
+insert into public.user_roles (user_id, role)
+select id, 'admin'
+from auth.users
+where email = 'correo-de-prueba@example.com'
+on conflict (user_id)
+do update set role = excluded.role;
 ```
 
-## Known limitations
+## Despliegue web
 
-- Employment contacts are currently represented by each vacancy's source because the `jobs` table has no separate contact field.
-- Payment methods and saved addresses are placeholder screens.
-- Photo upload on the request form is not implemented yet.
+El proyecto puede publicarse en Vercel. Configura allí `EXPO_PUBLIC_SUPABASE_URL` y `EXPO_PUBLIC_SUPABASE_ANON_KEY`, y actualiza las URL de retorno de Supabase para el dominio publicado. La configuración de compilación está en [`vercel.json`](vercel.json).

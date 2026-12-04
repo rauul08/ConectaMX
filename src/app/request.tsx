@@ -4,8 +4,8 @@ import { Camera } from 'lucide-react-native';
 import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { showAlert } from '@/lib/alert';
 
-import { ScreenHeader } from '@/components/handyhub/screen-header';
-import { categories } from '@/lib/handyhub-data';
+import { ScreenHeader } from '@/components/shared/screen-header';
+import { categories } from '@/lib/service-demo-data';
 import { supabase } from '@/lib/supabase';
 import { cn } from '@/lib/utils';
 
@@ -83,7 +83,7 @@ export default function RequestService() {
           value={description}
           onChangeText={setDescription}
           placeholder="Tell the worker what needs doing…"
-          placeholderTextColor="#5F6B62"
+          placeholderTextColor="#475569"
           textAlignVertical="top"
           className="mt-2 w-full rounded-xl bg-card px-4 py-3.5 text-sm"
           style={{ minHeight: 96 }}
@@ -96,7 +96,7 @@ export default function RequestService() {
               value={date}
               onChangeText={setDate}
               placeholder="YYYY-MM-DD"
-              placeholderTextColor="#5F6B62"
+              placeholderTextColor="#475569"
               className="mt-2 w-full rounded-xl bg-card px-3 py-3.5 text-sm"
             />
           </View>
@@ -106,7 +106,7 @@ export default function RequestService() {
               value={time}
               onChangeText={setTime}
               placeholder="HH:MM"
-              placeholderTextColor="#5F6B62"
+              placeholderTextColor="#475569"
               className="mt-2 w-full rounded-xl bg-card px-3 py-3.5 text-sm"
             />
           </View>
@@ -118,7 +118,7 @@ export default function RequestService() {
           value={budget}
           onChangeText={setBudget}
           placeholder="R 500"
-          placeholderTextColor="#5F6B62"
+          placeholderTextColor="#475569"
           className="mt-2 w-full rounded-xl bg-card px-4 py-3.5 text-sm"
         />
 
@@ -126,7 +126,7 @@ export default function RequestService() {
         <Pressable
           onPress={() => setPhotos((p) => p + 1)}
           className="mt-2 flex-col items-center gap-1 rounded-xl border border-dashed border-border bg-card py-6">
-          <Camera size={24} color="#5F6B62" />
+          <Camera size={24} color="#475569" />
           <Text className="text-xs text-muted-foreground">
             {photos > 0 ? `${photos} photo${photos > 1 ? 's' : ''} added` : 'Add photo'}
           </Text>

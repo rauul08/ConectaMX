@@ -305,13 +305,13 @@ export default function ContentDetailScreen() {
           accessibilityLabel="Volver a la lista"
           onPress={goBack}
           className="min-h-11 flex-row items-center gap-2 self-start">
-          <ArrowLeft size={18} color="#1B3B2E" />
+          <ArrowLeft size={18} color="#0F5C4C" />
           <Text className="font-semibold text-primary">Volver</Text>
         </Pressable>
 
         {loading ? (
           <View className="items-center gap-3 py-16">
-            <ActivityIndicator accessibilityLabel="Cargando publicación" color="#1B3B2E" size="large" />
+            <ActivityIndicator accessibilityLabel="Cargando publicación" color="#0F5C4C" size="large" />
             <Text className="text-sm text-muted-foreground">Cargando publicación…</Text>
           </View>
         ) : errorMessage ? (
@@ -400,7 +400,7 @@ export default function ContentDetailScreen() {
             {item.type === 'businesses' ? (
               <>
                 <View className="flex-row items-center gap-3">
-                  <Store size={25} color="#1B3B2E" />
+                  <Store size={25} color="#0F5C4C" />
                   <Text className="flex-1 text-2xl font-bold text-foreground">{item.value.name}</Text>
                 </View>
                 <View className="rounded-2xl bg-card p-4">
@@ -430,7 +430,7 @@ export default function ContentDetailScreen() {
                       accessibilityLabel={`Llamar a ${item.value.name}`}
                       onPress={() => void openPhoneCall(item.value.contact)}
                       className="min-h-12 flex-row items-center justify-center gap-2 rounded-xl border border-primary px-4">
-                      <Phone size={18} color="#1B3B2E" />
+                      <Phone size={18} color="#0F5C4C" />
                       <Text className="font-semibold text-primary">Llamar al negocio</Text>
                     </Pressable>
                   </View>
@@ -451,12 +451,12 @@ export default function ContentDetailScreen() {
                 onPress={() => void toggleFavorite()}
                 className="min-h-12 flex-row items-center justify-center gap-2 rounded-xl border border-primary px-4">
                 {favoriteBusy ? (
-                  <ActivityIndicator color="#1B3B2E" />
+                  <ActivityIndicator color="#0F5C4C" />
                 ) : (
                   <Heart
                     size={18}
-                    color={isFavorite ? '#A63232' : '#1B3B2E'}
-                    fill={isFavorite ? '#A63232' : 'transparent'}
+                    color={isFavorite ? '#B91C1C' : '#0F5C4C'}
+                    fill={isFavorite ? '#B91C1C' : 'transparent'}
                   />
                 )}
                 <Text className="font-semibold text-primary">
@@ -476,7 +476,7 @@ export default function ContentDetailScreen() {
                   setShowReportForm((visible) => !visible);
                 }}
                 className="min-h-12 flex-row items-center justify-center gap-2 rounded-xl bg-card px-4">
-                <Flag size={18} color="#1B3B2E" />
+                <Flag size={18} color="#0F5C4C" />
                 <Text className="font-semibold text-primary">Reportar contenido</Text>
               </Pressable>
 
@@ -507,7 +507,7 @@ export default function ContentDetailScreen() {
                       onChangeText={setCustomReason}
                       accessibilityLabel="Escribe el motivo del reporte"
                       placeholder="Describe brevemente el motivo"
-                      placeholderTextColor="#5F6B62"
+                      placeholderTextColor="#475569"
                       multiline
                       maxLength={500}
                       className="min-h-20 rounded-xl border border-border bg-background px-3 py-2 text-sm text-foreground"

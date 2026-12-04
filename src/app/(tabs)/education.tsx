@@ -26,7 +26,7 @@ export default function EducationScreen() {
       accessibilityLabel={`Ver recurso educativo ${resource.title}, tema ${resource.topic || 'general'}`}
       onPress={() => router.push(getContentHref('resources', resource.id))}
       className="min-h-24 flex-row items-start gap-3 rounded-2xl border border-border bg-card p-4">
-      <BookOpen size={20} color="#1B3B2E" />
+      <BookOpen size={20} color="#0F5C4C" />
       <View className="flex-1">
         <Text className="text-base font-semibold text-foreground">{resource.title}</Text>
         <Text className="mt-1 text-sm text-muted-foreground">

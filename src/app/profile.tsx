@@ -253,7 +253,7 @@ export default function ProfileScreen() {
         </Text>
 
         {authLoading || loadingAccount ? (
-          <ActivityIndicator accessibilityLabel="Cargando cuenta" color="#1B3B2E" className="mt-8" />
+          <ActivityIndicator accessibilityLabel="Cargando cuenta" color="#0F5C4C" className="mt-8" />
         ) : authError ? (
           <Text accessibilityRole="alert" className="mt-5 rounded-xl bg-card p-4 text-sm text-foreground">
             No se pudo consultar la sesión. Inténtalo de nuevo.
@@ -262,7 +262,7 @@ export default function ProfileScreen() {
           <>
             <View className="mt-5 rounded-2xl border border-border bg-card p-4">
               <View className="flex-row items-center gap-3">
-                <UserRound size={23} color="#1B3B2E" />
+                <UserRound size={23} color="#0F5C4C" />
                 <View className="flex-1">
                   <Text className="text-base font-semibold text-foreground">
                     {profile?.full_name || 'Tu perfil'}
@@ -302,9 +302,9 @@ export default function ProfileScreen() {
                     onPress={() => setConsentChecked((checked) => !checked)}
                     className="mt-3 min-h-12 flex-row items-center gap-2">
                     {consentChecked ? (
-                      <CheckCircle2 size={21} color="#1B3B2E" />
+                      <CheckCircle2 size={21} color="#0F5C4C" />
                     ) : (
-                      <Circle size={21} color="#5F6B62" />
+                      <Circle size={21} color="#475569" />
                     )}
                     <Text className="flex-1 text-sm text-foreground">
                       Acepto el aviso de privacidad y el uso de los datos descritos.
@@ -365,7 +365,7 @@ export default function ProfileScreen() {
             <View className="mt-7">
               <Text className="text-lg font-semibold text-foreground">Mis favoritos</Text>
               {loadingFavorites ? (
-                <ActivityIndicator accessibilityLabel="Cargando favoritos" color="#1B3B2E" className="mt-5" />
+                <ActivityIndicator accessibilityLabel="Cargando favoritos" color="#0F5C4C" className="mt-5" />
               ) : favoriteError ? (
                 <Text accessibilityRole="alert" className="mt-3 rounded-xl bg-card p-4 text-sm text-foreground">
                   {favoriteError}

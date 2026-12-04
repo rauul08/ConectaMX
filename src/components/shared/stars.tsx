@@ -15,8 +15,8 @@ export function Stars({ value, className, size = 12 }: StarsProps) {
         <Star
           key={i}
           size={size}
-          color={i < filled ? '#E0722F' : '#DDDDD2'}
-          fill={i < filled ? '#E0722F' : 'none'}
+          color={i < filled ? '#B45309' : '#CBD5E1'}
+          fill={i < filled ? '#B45309' : 'none'}
         />
       ))}
     </View>

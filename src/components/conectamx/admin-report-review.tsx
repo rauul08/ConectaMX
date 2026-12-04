@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, Text, View } from 'react-native';
 
-import { getContentStatusLabel } from '@/lib/public-content';
 import type {
   BusinessRow,
   ContentItemType,
@@ -12,6 +11,7 @@ import type {
   ResourceRow,
 } from '@/lib/supabase';
 import { supabase } from '@/lib/supabase';
+import { ContentStatusBadge } from '@/components/conectamx/status-badge';
 
 type ReportGroup = {
   key: string;
@@ -237,7 +237,7 @@ export function AdminReportReview() {
         </Text>
       ) : null}
       {loading ? (
-        <ActivityIndicator accessibilityLabel="Cargando reportes" color="#1B3B2E" className="mt-5" />
+        <ActivityIndicator accessibilityLabel="Cargando reportes" color="#0F5C4C" className="mt-5" />
       ) : groups.length === 0 ? (
         <Text className="rounded-xl bg-card p-4 text-sm text-muted-foreground">
           No hay publicaciones reportadas.
@@ -249,10 +249,10 @@ export function AdminReportReview() {
             {group.subtitle ? (
               <Text className="mt-1 text-sm text-muted-foreground">{group.subtitle}</Text>
             ) : null}
-            <Text className="mt-2 text-sm font-medium text-primary">
+            <Text className="mt-2 text-sm font-medium text-foreground">
               {group.count} {group.count === 1 ? 'reporte' : 'reportes'}
-              {group.status ? ` · ${getContentStatusLabel(group.status)}` : ''}
             </Text>
+            {group.status ? <ContentStatusBadge status={group.status} /> : null}
             <View className="mt-2 gap-1">
               {group.reasons.map((reason) => (
                 <Text key={reason} className="text-sm text-foreground">

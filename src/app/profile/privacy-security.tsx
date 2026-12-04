@@ -5,8 +5,8 @@ import type { LucideIcon } from 'lucide-react-native';
 import { useState } from 'react';
 import { Pressable, Switch, Text, View } from 'react-native';
 
-import { IconCircle } from '@/components/handyhub/icon-circle';
-import { ScreenHeader } from '@/components/handyhub/screen-header';
+import { IconCircle } from '@/components/shared/icon-circle';
+import { ScreenHeader } from '@/components/shared/screen-header';
 
 type Row = { icon: LucideIcon; label: string; to: Href };
 
@@ -28,7 +28,7 @@ export default function PrivacySecurity() {
               <Pressable className="flex-row items-center gap-3 rounded-xl bg-card px-4 py-3.5">
                 <IconCircle icon={Icon} />
                 <Text className="flex-1 text-sm font-medium">{label}</Text>
-                <ChevronRight size={16} color="#5F6B62" />
+                <ChevronRight size={16} color="#475569" />
               </Pressable>
             </Link>
           ))}
@@ -38,7 +38,7 @@ export default function PrivacySecurity() {
             <Switch
               value={biometric}
               onValueChange={setBiometric}
-              trackColor={{ true: '#1B3B2E', false: '#DDDDD2' }}
+              trackColor={{ true: '#0F5C4C', false: '#CBD5E1' }}
               thumbColor="#FFFFFF"
             />
           </View>
@@ -46,7 +46,7 @@ export default function PrivacySecurity() {
             <Pressable className="flex-row items-center gap-3 rounded-xl bg-card px-4 py-3.5">
               <IconCircle icon={Bell} />
               <Text className="flex-1 text-sm font-medium">Notification preferences</Text>
-              <ChevronRight size={16} color="#5F6B62" />
+              <ChevronRight size={16} color="#475569" />
             </Pressable>
           </Link>
         </View>

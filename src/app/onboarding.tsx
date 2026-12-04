@@ -6,16 +6,16 @@ import { cn } from '@/lib/utils';
 
 const slides = [
   {
-    title: 'Together, we build a stronger neighbourhood.',
-    body: 'HandyHub brings skilled local workers and the people who need them into one place.',
+    title: 'Conectamos oportunidades con tu comunidad.',
+    body: 'Encuentra vacantes, apoyos, cursos y negocios locales en un solo lugar.',
   },
   {
-    title: 'Find trusted workers. Get things done.',
-    body: 'Browse verified plumbers, electricians, cleaners and more, all rated by your neighbours.',
+    title: 'Consulta información útil y vigente.',
+    body: 'Explora opciones por categoría y municipio, sin necesidad de crear una cuenta.',
   },
   {
-    title: 'Support your community.',
-    body: 'Every job you post keeps money and skills right where you live.',
+    title: 'Impulsa lo que sucede cerca de ti.',
+    body: 'Guarda publicaciones, comparte información y descubre negocios de tu localidad.',
   },
 ];
 
@@ -46,19 +46,19 @@ export default function Onboarding() {
         {last ? (
           <Link href="/role" asChild>
             <Pressable className="w-full rounded-xl bg-primary px-6 py-3.5">
-              <Text className="text-center text-sm font-semibold text-primary-foreground">Next</Text>
+              <Text className="text-center text-sm font-semibold text-primary-foreground">Continuar</Text>
             </Pressable>
           </Link>
         ) : (
           <Pressable
             onPress={() => setI((v) => v + 1)}
             className="w-full rounded-xl bg-primary px-6 py-3.5">
-            <Text className="text-center text-sm font-semibold text-primary-foreground">Next</Text>
+            <Text className="text-center text-sm font-semibold text-primary-foreground">Continuar</Text>
           </Pressable>
         )}
         <Link href="/role" asChild>
           <Pressable className="mt-3">
-            <Text className="text-center text-sm text-muted-foreground">Skip</Text>
+            <Text className="text-center text-sm text-muted-foreground">Omitir</Text>
           </Pressable>
         </Link>
       </View>
