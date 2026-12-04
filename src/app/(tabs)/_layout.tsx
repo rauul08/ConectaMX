@@ -12,25 +12,21 @@ export default function TabsLayout() {
       backgroundColor={colors.background}
       indicatorColor={colors.backgroundElement}
       labelStyle={{ selected: { color: colors.text } }}>
-      <NativeTabs.Trigger name="home">
-        <NativeTabs.Trigger.Label>Home</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf="house.fill" md="home" />
-      </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="categories">
-        <NativeTabs.Trigger.Label>Categories</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf="square.grid.2x2.fill" md="grid_view" />
-      </NativeTabs.Trigger>
       <NativeTabs.Trigger name="jobs">
-        <NativeTabs.Trigger.Label>Jobs</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf="briefcase.fill" md="work" />
+        <NativeTabs.Trigger.Label>Empleo</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf="briefcase.fill" md="work_outline" />
       </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="messages">
-        <NativeTabs.Trigger.Label>Messages</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf="message.fill" md="chat_bubble" />
+      <NativeTabs.Trigger name="programs">
+        <NativeTabs.Trigger.Label>Apoyos</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf="heart.fill" md="volunteer_activism" />
       </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="profile">
-        <NativeTabs.Trigger.Label>Profile</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf="person.crop.circle.fill" md="person" />
+      <NativeTabs.Trigger name="education">
+        <NativeTabs.Trigger.Label>Educación</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf="book.fill" md="school" />
+      </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="businesses">
+        <NativeTabs.Trigger.Label>Negocios</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf="storefront.fill" md="storefront" />
       </NativeTabs.Trigger>
     </NativeTabs>
   );

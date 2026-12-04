@@ -5,6 +5,7 @@ import { Pressable, Text, TextInput, View } from "react-native";
 import { showAlert } from "@/lib/alert";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { getAuthRedirectUrl } from "@/lib/auth-redirect";
 import { saveSession } from "@/lib/store";
 import { supabase } from "@/lib/supabase";
 
@@ -14,6 +15,7 @@ export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [sendingMagicLink, setSendingMagicLink] = useState(false);
 
   const login = async () => {
     if (!email.trim() || !password) {
@@ -46,6 +48,24 @@ export default function Login() {
       specialty: profile?.specialty ?? "",
     });
     router.push("/home");
+  };
+
+  const sendMagicLink = async () => {
+    if (!email.trim()) {
+      showAlert("Missing email", "Enter your email address first.");
+      return;
+    }
+    setSendingMagicLink(true);
+    const { error } = await supabase.auth.signInWithOtp({
+      email: email.trim(),
+      options: { emailRedirectTo: getAuthRedirectUrl() },
+    });
+    setSendingMagicLink(false);
+    if (error) {
+      showAlert("Magic link failed", error.message);
+      return;
+    }
+    showAlert("Check your email", "We sent you a link to log in.");
   };
 
   return (
@@ -90,7 +110,7 @@ export default function Login() {
 
       <Pressable
         onPress={login}
-        disabled={submitting}
+        disabled={submitting || sendingMagicLink}
         className="mt-7 w-full rounded-xl bg-primary px-6 py-3.5"
       >
         <Text className="text-center text-sm font-semibold text-primary-foreground">
@@ -98,8 +118,18 @@ export default function Login() {
         </Text>
       </Pressable>
 
+      <Pressable
+        onPress={sendMagicLink}
+        disabled={submitting || sendingMagicLink}
+        className="mt-3 w-full rounded-xl border border-primary px-6 py-3.5 disabled:opacity-60"
+      >
+        <Text className="text-center text-sm font-semibold text-primary">
+          {sendingMagicLink ? "Sending link…" : "Email me a magic link"}
+        </Text>
+      </Pressable>
+
       <View className="mt-5 flex-row justify-center">
-        <Text className="text-sm text-muted-foreground">Don't have an account? </Text>
+        <Text className="text-sm text-muted-foreground">Don&apos;t have an account? </Text>
         <Link href="/role" asChild>
           <Pressable>
             <Text className="text-sm font-semibold text-primary">Sign up</Text>

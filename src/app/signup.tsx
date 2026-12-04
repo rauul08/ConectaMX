@@ -8,6 +8,7 @@ import { ScreenHeader } from '@/components/handyhub/screen-header';
 import { categories } from '@/lib/handyhub-data';
 import type { UserRole } from '@/lib/store';
 import { saveSession } from '@/lib/store';
+import { getAuthRedirectUrl } from '@/lib/auth-redirect';
 import { supabase } from '@/lib/supabase';
 import { cn } from '@/lib/utils';
 
@@ -43,6 +44,16 @@ export default function SignUp() {
     const { data, error } = await supabase.auth.signUp({
       email: email.trim(),
       password,
+      options: {
+        emailRedirectTo: getAuthRedirectUrl(),
+        data: {
+          full_name: name.trim(),
+          phone: phone.trim(),
+          role,
+          location: location.trim(),
+          specialty,
+        },
+      },
     });
     setSubmitting(false);
     if (error) {
@@ -52,7 +63,7 @@ export default function SignUp() {
     if (!data.session) {
       showAlert(
         'Check your email',
-        'Please confirm your email address first, then log in.',
+        "Please confirm your email address using the link we sent. You'll be signed in automatically.",
       );
       return;
     }

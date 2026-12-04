@@ -1,6 +1,6 @@
 # ConectaMX
 
-A neighbourhood services marketplace connecting local clients with skilled workers — plumbers, cleaners, electricians and more. Built as a cross-platform mobile app (Android, iOS and web) with a live deployed version.
+Directorio público de empleo, apoyos, educación y negocios locales. La consulta está disponible sin cuenta en Android, iOS y web.
 
 
 
@@ -15,7 +15,8 @@ A neighbourhood services marketplace connecting local clients with skilled worke
 
 - Email/password sign-up and login via Supabase Auth, with persistent sessions
 - Client and worker roles selected at sign-up
-- Service categories and worker profiles
+- Public listings for jobs, programs, educational resources, and approved businesses
+- Search, municipality/category filters, paginated results, and public detail views
 - **Real job requests** — clients submit service requests that are stored in Postgres
 - Workers see open requests and can accept them (moves from *Requested* to *Ongoing*)
 - Realtime one-on-one chat between users (Supabase realtime subscriptions)
@@ -49,9 +50,34 @@ supabase/
    EXPO_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
    ```
 
-3. Create the database schema by running [`supabase/schema.sql`](supabase/schema.sql) in the Supabase SQL Editor.
+3. Create the database schema by running [`supabase/schema.sql`](supabase/schema.sql) in the Supabase SQL Editor, then apply the SQL migrations in `supabase/migrations/` in filename order.
 
-4. Start the app:
+4. To preview the public screens with sample records, run [`supabase/seeds/conectamx_sample_data.sql`](supabase/seeds/conectamx_sample_data.sql) in the Supabase SQL Editor after creating at least one account. The records are marked as demonstrations and are not current job offers or eligibility guidance.
+
+5. To test the administration panel, create an account first, then replace the email below and run this in the Supabase SQL Editor:
+
+   ```sql
+   insert into public.user_roles (user_id, role)
+   select id, 'admin'
+   from auth.users
+   where email = 'correo-de-prueba@example.com'
+   on conflict (user_id)
+   do update set role = excluded.role;
+   ```
+
+   The `user_roles` table is intentionally managed from trusted SQL, not from the application.
+
+6. Configure Supabase Auth redirects under **Authentication → URL Configuration**:
+
+   - Site URL: `http://localhost:8081`
+   - Add each Redirect URL as a separate entry:
+     - `http://localhost:8081/auth/callback`
+     - `exp://**/--/auth/callback`
+     - `handyhubmobile://auth/callback`
+
+   Expo Go uses a changing local host, which is covered by the `exp://**` pattern. For a deployed app, set the Site URL to its HTTPS domain and add its callback URL separately.
+
+7. Start the app:
 
    ```bash
    npx expo start
@@ -69,6 +95,6 @@ npx vercel --prod
 
 ## Known limitations
 
-- The workers/ratings shown on the Home tab are seeded demo data; job requests, chats and notifications are fully backed by the database.
+- Employment contacts are currently represented by each vacancy's source because the `jobs` table has no separate contact field.
 - Payment methods and saved addresses are placeholder screens.
 - Photo upload on the request form is not implemented yet.
